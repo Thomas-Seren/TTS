@@ -1,0 +1,22 @@
+take off
+climb
+thermal
+speed
+normal
+landing
+hover
+distance
+cruise
+aerobatic
+acrobatic
+default
+launch
+Fly by wire A
+Fly by wire B
+acro mode
+angle mode
+horizon mode
+turtle mode
+manual mode
+Auto Tune
+Return to Home

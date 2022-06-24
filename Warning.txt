@@ -1,0 +1,6 @@
+Distance
+High_Battery_Current
+Capacity
+Altitude
+Vario
+Weak_Signal

@@ -1,6 +1,10 @@
 import requests
 import os
 from misc import mkdir
+import pandas
+import librosa
+import soundfile as sf
+
 
 redo_all = False
 
@@ -31,63 +35,76 @@ if redo_all:
     with open(config_file, 'w') as fid:
         fid.write(new_config)
 
-def get_wav(Text, filename=None, directory='.', country=voice_setup[0], voice=voice_setup[1]):
+def get_wav(Text, filename=None, directory='.', country=voice_setup[0], voice=voice_setup[1], replace=True):
     mkdir(directory)
+    Text = Text.replace('\n', '')
     if filename is None:
         filename = Text
-    for rep in (',', '.', '!', '?'):
-        filename = filename.replace(rep, '')
-    for rep in ('-', ' '):
-        filename = filename.replace(rep, '_')
-    reps = {
-        'ö': 'oe',
-        'ä': 'ae',
-        'ü': 'ue',
-        'ß': 'ss',
-    }
-    for rep in reps:
-        filename = filename.replace(rep, reps[rep])
+    if replace:
+        for rep in (',', '.', '!', '?'):
+            filename = filename.replace(rep, '')
+        for rep in ('-', ' '):
+            filename = filename.replace(rep, '_')
+        reps = {
+            'ö': 'oe',
+            'ä': 'ae',
+            'ü': 'ue',
+            'ß': 'ss',
+        }
+        for rep in reps:
+            filename = filename.replace(rep, reps[rep])
     filename += '.wav'
     filename = os.path.join(directory, filename)
     if not os.path.isfile(filename) or redo_all:
         sound = requests.get('http://api.voicerss.org/?key=7a9a8f7272ad48f6ae866fd39dc826d0&hl=%s&c=WAV&v=%s&f=44khz_16bit_mono&src=%s' % (country, voice, Text))
-        with open(filename, 'wb') as f:
-            f.write(sound.content)
+        if 'The subscription is expired or requests count limitation is exceeded!' not in sound.text:
+            with open(filename, 'wb') as f:
+                f.write(sound.content)
+            audio, sr = librosa.load(filename, sr=44000)
+            clip = librosa.effects.trim(audio)
+            sf.write(filename, clip[0], sr)
+        else:
+            raise Exception('\tRequests above limit!\nSolution:\tContinue Tomorrow!')
 
+def textlines(filename):
+    if '.txt' not in filename:
+        filename += '.txt'
+    with open(filename, 'r') as fid:
+        lines = fid.readlines()
+    for ii in range(len(lines)):
+        lines[ii] = lines[ii].replace('\n', '')
+    return lines
 
+flight_modes = textlines('flight_phases')
 
-flight_modes = (
-    'Speed', 'Thermal', 'Default', 'Acro', 'Climb', 'Launch', 'Take-Off', 'Cruise', 'Landing',
-    'Horizon Mode', 'Normal', 'Hover', 'Distance', 'Aerobatic', 'Acrobatic', 'Turtle Mode', 'Angle Mode'
-)
 for FM in flight_modes:
     Text = FM
-    filename = 'FM_%s' % FM.lower()
-    get_wav(Text, filename, directory='FM')
+    FM = FM.replace('Fly by Wire ','')
+    FM = FM.replace('Fly by Wire ','')
+    filename = '0FM_%s' % FM.lower()
+    if 'fly by wire' in filename:
+        filename = '0FM_FBW%s' % filename[-1].capitalize()
+    filename = filename.replace('return to home', 'RTH')
+    get_wav(Text, filename, directory='audio')
 
-for ii in range(4):
-    for n in range(10):
-        n = '%i' % (10**ii * n)
-        get_wav(n, directory='num')
+def voice_commands(TX):
+    voice = textlines(TX)
+    for Text in voice:
+        if ';' in Text:
+            filename, Text = Text.split(';')
+        else:
+            filename = Text
+        get_wav(Text, filename, directory='voices_%s' % TX, replace=False)
+voice_commands('JETI')
+voice_commands('OpenTX')
 
-APs = {
-    'manual': 'manual',
-    'FBWA': 'Fly by wire A',
-    'FBWB': 'Fly by wire B',
-    'autotune': 'Auto Tune',
-    'RTH': 'Return to Home',
-}
-for AP in APs:
-    filename = 'AP_%s' % AP.replace(' ', '')
-    get_wav(APs[AP], filename, directory='AP')
 
-units = {
-    'mAh': 'milli Amp hours',
-    'V': 'Volts',
-    'A': 'Ampere',
-}
-for unit in units:
-    get_wav(units[unit], filename=unit, directory='units')
+def multi(source, multis={'dn': 'down', 'up': 'up'}):
+    lines = textlines('up_down')
+    for line in lines:
+        filename, textbase = line.split(';')
+        for mult in multis:
+            get_wav('%s %s' % (textbase, multis[mult]), '%s%s' % (filename, mult))
 
 specials = {
     'de': (

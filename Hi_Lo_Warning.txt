@@ -1,0 +1,12 @@
+Motor_RPM
+Speed
+Temperature_A
+Temperature_B
+Transmitter_Battery
+Voltage
+Receiver_Voltage
+BEC_Temperature
+Voltage_A
+Voltage_B
+Voltage_C
+Cell_Voltage

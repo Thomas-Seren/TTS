@@ -1,0 +1,22 @@
+throttle;Throttle
+motor_off;Motor Off
+motor_on;Motor On
+motor_idle;Motor Idle
+engine_off;Engine Off
+engine_on;Engine On
+engine_idle;Engine Idle
+motor;Motor
+engine;Engine
+Alarm;Alarm
+Alt;Altitude
+Rx_Bound;Receiver Bound
+Bound;Bound
+flaps;Flaps
+idle;Idle
+PPM_Error;PPM Error
+Range_Test;Range Test
+Signal_Lost;Signal Lost
+Sw_Off;Switch Off
+Sw_On;Switch On
+Tx_Inac;Transmitter Inactive
+Warning;Warning!

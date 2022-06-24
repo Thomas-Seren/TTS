@@ -1,0 +1,4 @@
+gear;landing gear
+flap;flaps
+splr;spoiler
+

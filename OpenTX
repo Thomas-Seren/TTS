@@ -1,0 +1,216 @@
+0000;0
+0001;1
+0002;2
+0003;3
+0004;4
+0005;5
+0006;6
+0007;7
+0008;8
+0009;9
+0010;10
+0011;11
+0012;12
+0013;13
+0014;14
+0015;15
+0016;16
+0017;17
+0018;18
+0019;19
+0020;20
+0021;21
+0022;22
+0023;23
+0024;24
+0025;25
+0026;26
+0027;27
+0028;28
+0029;29
+0030;30
+0031;31
+0032;32
+0033;33
+0034;34
+0035;35
+0036;36
+0037;37
+0038;38
+0039;39
+0040;40
+0041;41
+0042;42
+0043;43
+0044;44
+0045;45
+0046;46
+0047;47
+0048;48
+0049;49
+0050;50
+0051;51
+0052;52
+0053;53
+0054;54
+0055;55
+0056;56
+0057;57
+0058;58
+0059;59
+0060;60
+0061;61
+0062;62
+0063;63
+0064;64
+0065;65
+0066;66
+0067;67
+0068;68
+0069;69
+0070;70
+0071;71
+0072;72
+0073;73
+0074;74
+0075;75
+0076;76
+0077;77
+0078;78
+0079;79
+0080;80
+0081;81
+0082;82
+0083;83
+0084;84
+0085;85
+0086;86
+0087;87
+0088;88
+0089;89
+0090;90
+0091;91
+0092;92
+0093;93
+0094;94
+0095;95
+0096;96
+0097;97
+0098;98
+0099;99
+0100;100
+0101;200
+0102;300
+0103;400
+0104;500
+0105;600
+0106;700
+0107;800
+0108;900
+0109;thousand
+0110;and
+0111;minus
+0112;point
+volt0;volt
+volt1;volts
+amp0;amp
+amp1;amps
+mamp0;milliamp
+mamp1;milliamps
+knot0;knot
+knot1;knots
+mps0;meter per second
+mps1;meters per second
+fps0;foot per second
+fps1;feet per second
+kph0;kilometer per hour
+kph1;kilometers per hour
+mph0;mile per hour
+mph1;miles per hour
+meter0;meter
+meter1;meters
+foot0;foot
+foot1;feet
+celsius0;degree celsius
+celsius1;degrees celsius
+fahr0;degree fahrenheit
+fahr1;degrees fahrenheit
+percent0;percent
+percent1;percent
+mamph0;milliamp-hour
+mamph1;milliamp-hours
+watt0;watt
+watt1;watts
+mwatt0;milli-watt
+mwatt1;milli-watts
+db0;D B
+db1;D B
+rpm0;r p m
+rpm1;r p m
+g0;g
+g1;g
+degree0;degree
+degree1;degrees
+rad0;radian
+rad1;radians
+ml0;milliliter
+ml1;milliliters
+founce0;fluid ounce
+founce1;fluid ounces
+mlpm0;milliliter per minute
+mlpm1;milliliters per minute
+hertz0;hertz
+hertz1;hertz
+ms0;milisecond
+ms1;miliseconds
+us0;microsecond
+us1;microseconds
+km0;kilometer
+km1;kilometers
+hour0;hour
+hour1;hours
+minute0;minute
+minute1;minutes
+second0;second
+second1;seconds
+0167;point zero
+0168;point one
+0169;point two
+0170;point three
+0171;point four
+0172;point five
+0173;point six
+0174;point seven
+0175;point eight
+0176;point nine
+midtrim;trim center
+maxtrim;maximum trim reached
+mintrim;minimum trim reached
+timovr1;timer 1 elapsed
+timovr2;timer 2 elapsed
+timovr3;timer 3 elapsed
+lowbatt;transmitter battery low
+inactiv;inactivity alarm
+thralert;throttle warning
+swalert;switch warning
+eebad;bad eeprom
+hello;Welcome to open tea ex!
+rssi_org;RF signal, low
+rssi_red;RF signal, critical
+swr_red;radio antenna defective
+telemko;telemetry lost
+telemok;telemetry recovered
+trainko;trainer signal lost
+trainok;trainer signal recovered
+sensorko;sensor lost
+servoko;servo overload
+rxko;power overload
+modelpwr;receiver still connected
+aileron_trim;aileron trim
+elevator_trim;elevator trim
+throttle_trim;throttle trim
+rudder_trim;rudder trim
+main_page;main page
+category_enabled;category enabled
+category_disabled;category disabled
+

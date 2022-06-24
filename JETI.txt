@@ -1,0 +1,191 @@
+1.;first
+2.;second
+3.;third
+4.;forth
+5.;fifth
+6.;sixth
+7.;seventh
+8.;eighth
+9.;ninth
+10.;tenth
+AbsAlt;Absolute Altitude
+Ahs;Ampere Hours
+Ah;Ampere Hour
+AlarmD; Device Alarm
+AltiMeas;Altitude measured
+Altitude
+Amps
+Amp
+Angle
+Antenna1;Antenna One
+Antenna2;Antenna Two
+Armed
+_atm;atmosphere
+Azimuth
+_b;bar
+Calibrat;Calibration in Progress
+Capacity
+Cell1;cell one
+Cell2;cell two
+Cell3;cell three
+Cell4;cell four
+Cell5;cell five
+Cell6;cell six
+CfgCheck;Configuration Check
+Check;Preflight Check
+Cleared
+Course
+CritI;Critical Current
+CritT;Critical Temperature
+Current
+DegCels;Degree Celsius
+Degrees
+Degree
+DegsCels;Degrees Celsius
+Disarmed
+Distance
+_dps2;Degrees per Second
+_dps;Degree per Second
+Eighteen
+Eight
+Eighty
+Eleven
+Fahrenh;Fahrenheit
+Fifteen
+Fifty
+Five2;Five
+Five
+Flow
+Forty
+Fourteen
+Four
+_Ft2;Feet
+_Fts;Feet per Second
+_gal2;gallons
+_galM2;gallons per minute
+_galM;gallon per minute
+_gal;gallon
+GPSQual;G P S Quality
+GPSWait;Waiting for G P S Signal
+_G;g
+Heading
+_hl2;hecto liters
+_hl;hecto liter
+HoldStil;hold still
+Hours
+Hour
+hPas;hecto pascals
+hPa;hecto pascal
+Hundred1.1;One Hundred
+Hundred2;Hundred
+Hundred;Hundred
+I_BEC;current B E C
+Impuls
+Inited;Initialized
+InputA;Input A
+InputB;Input B
+InputC;Input C
+_Km2;kilo meters
+_Kmh2;kilo meters per hour
+_Kmh;kilo meter per hour
+_Km;kilo meter
+_kPa2;kilo Pascals
+_kPa;kilo Pascal
+_Kt2;Knots
+_Kt;Knot
+_l2;liters
+_lM2;liters per minute
+_lM;liter per minute
+Load
+LowVolt;lowest Voltage
+_l;liter
+mAhs;Milli Amp Hours
+mAh;Milli Amp Hour
+MeterPS;meter per second
+MetersPS;meters per second
+Meters
+Meter
+_Mil2;miles
+_Mil;mile
+Minus
+Minutes
+Minute
+_ml2;milli liters
+_mlM2;milli liters per minute
+_mlM;milli liter per minute
+_ml;milli liter
+MotorOff;Motor Off
+_Mph2;miles per hour
+_Mph;mile per hour
+Mseconds;milli seconds
+Msecond;milli second
+Nineteen
+Ninety
+Nine
+NoSats;number of sattelites
+One
+Output
+_oz2;ounces
+_ozM2;ounces per minute
+_ozM;ounce per minute
+_oz;ounce
+Pitch
+Point
+Power
+Pressure
+_PSI;P S I
+PWM;P W M
+RecvVolt;receiver voltage
+Roll
+RPMs;revolutions
+Runtime
+R.Volume;residual Volume
+Sats;sattelites
+Seconds
+Second
+SensErr;Sensor Error
+Seventee
+Seventy
+Seven
+Signal
+Sixteen
+Sixty
+Six
+Speed
+Status
+TempA;Temperature A
+TempB;Temperature B
+Temperat;Temperature
+Ten
+Thirteen
+Thirty
+Thousand
+Three2;Three
+Three
+Timer
+Torque
+Trip
+Twelve
+Twenty
+Two
+_us2;micro seconds
+_us;micro second
+Vario
+Voltage
+VoltBEC;voltage B E C
+Volts
+Volt
+Volume
+Warning
+Watts
+Watt
+_%;Percent
+WeakCell;weak Cell
+Wmins;Watt minutes
+Wmin;Watt minute
+Yaw
+_Yd2;yards
+_Yd;yard
+Zero2
+Zero
+
