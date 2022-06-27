@@ -190,7 +190,7 @@ timovr1;timer 1 elapsed
 timovr2;timer 2 elapsed
 timovr3;timer 3 elapsed
 lowbatt;transmitter battery low
-inactiv;inactivity alarm
+inactiv;Use me!Hey!Don't ignore me!Use me!I'm a transmitter, I need to be used!
 thralert;throttle warning
 swalert;switch warning
 eebad;bad eeprom
@@ -198,8 +198,8 @@ hello;Welcome to open tea ex!
 rssi_org;RF signal, low
 rssi_red;RF signal, critical
 swr_red;radio antenna defective
-telemko;telemetry lost
-telemok;telemetry recovered
+telemko;Oh my god, we've lost the telemetry, she's dead now!Dead!
+telemok;Never mind. she's back!L O L
 trainko;trainer signal lost
 trainok;trainer signal recovered
 sensorko;sensor lost

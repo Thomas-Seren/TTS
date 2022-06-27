@@ -2,4 +2,6 @@ eng;engine
 trn;trainer
 lit;lights
 mot;motor
-
+ing;ingnition
+vri;variometer
+sw;switch

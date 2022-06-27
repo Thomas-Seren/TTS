@@ -1,12 +1,18 @@
-Motor_RPM
-Speed
-Temperature_A
-Temperature_B
-Transmitter_Battery
-Voltage
-Receiver_Voltage
-BEC_Temperature
-Voltage_A
-Voltage_B
-Voltage_C
-Cell_Voltage
+rpm_mot;Motor RPM
+rpm;RPM
+spd;Speed
+TempA;Temperature A
+TempB;Temperature B
+V_TX;Transmitter Battery
+V;Voltage
+V_RX;Receiver Voltage
+Temp_BEC;B E C Temperature
+V_A;Voltage A
+V_B;Voltage B
+V_C;Voltage C
+V_Cell;Cell Voltage
+I_Batt;Battery Current
+I_BEC;B E C Current
+V_BEC;B E C Voltage
+I;Current
+too;too

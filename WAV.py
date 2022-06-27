@@ -5,6 +5,11 @@ import pandas
 import librosa
 import soundfile as sf
 
+API_keys = (
+    '7a9a8f7272ad48f6ae866fd39dc826d0',
+    'a6da649ac4c04fcdb36187f91395103a',
+)
+ii_API = 1
 
 redo_all = False
 
@@ -35,7 +40,9 @@ if redo_all:
     with open(config_file, 'w') as fid:
         fid.write(new_config)
 
+
 def get_wav(Text, filename=None, directory='.', country=voice_setup[0], voice=voice_setup[1], replace=True):
+    global ii_API
     mkdir(directory)
     Text = Text.replace('\n', '')
     if filename is None:
@@ -56,8 +63,20 @@ def get_wav(Text, filename=None, directory='.', country=voice_setup[0], voice=vo
     filename += '.wav'
     filename = os.path.join(directory, filename)
     if not os.path.isfile(filename) or redo_all:
-        sound = requests.get('http://api.voicerss.org/?key=7a9a8f7272ad48f6ae866fd39dc826d0&hl=%s&c=WAV&v=%s&f=44khz_16bit_mono&src=%s' % (country, voice, Text))
-        if 'The subscription is expired or requests count limitation is exceeded!' not in sound.text:
+        call_API = True
+        success = False
+        while call_API:
+            sound = requests.get('http://api.voicerss.org/?key=%s&hl=%s&c=WAV&v=%s&f=44khz_16bit_mono&src=%s' % (
+            API_keys[ii_API], country, voice, Text))
+            if 'The subscription is expired or requests count limitation is exceeded!' not in sound.text:
+                success = True
+                call_API = False
+            else:
+                ii_API += 1
+                if ii_API == len(API_keys):
+                    call_API = False
+
+        if success:
             with open(filename, 'wb') as f:
                 f.write(sound.content)
             audio, sr = librosa.load(filename, sr=44000)
@@ -65,6 +84,7 @@ def get_wav(Text, filename=None, directory='.', country=voice_setup[0], voice=vo
             sf.write(filename, clip[0], sr)
         else:
             raise Exception('\tRequests above limit!\nSolution:\tContinue Tomorrow!')
+
 
 def textlines(filename):
     if '.txt' not in filename:
@@ -75,42 +95,80 @@ def textlines(filename):
         lines[ii] = lines[ii].replace('\n', '')
     return lines
 
+
 flight_modes = textlines('flight_phases')
 
 for FM in flight_modes:
     Text = FM
-    FM = FM.replace('Fly by Wire ','')
-    FM = FM.replace('Fly by Wire ','')
+    FM = FM.replace('Fly by Wire ', '')
+    FM = FM.replace('Fly by Wire ', '')
     filename = '0FM_%s' % FM.lower()
     if 'fly by wire' in filename:
         filename = '0FM_FBW%s' % filename[-1].capitalize()
     filename = filename.replace('return to home', 'RTH')
     get_wav(Text, filename, directory='audio')
 
-def voice_commands(TX):
-    voice = textlines(TX)
-    for Text in voice:
+
+def voice_commands(TX, voices=True):
+    for Text in textlines(TX):
         if ';' in Text:
             filename, Text = Text.split(';')
         else:
             filename = Text
-        get_wav(Text, filename, directory='voices_%s' % TX, replace=False)
+        if voices:
+            directory = 'voices_%s' % TX
+            replace = False
+        else:
+            directory = 'audio'
+            replace = True
+            filename = '2%s' % filename
+        get_wav(Text, filename, directory=directory, replace=replace)
+    return ii_API
+
+
 voice_commands('JETI')
 voice_commands('OpenTX')
+voice_commands('command_list', voices=False)
 
 
-def multi(source, multis={'dn': 'down', 'up': 'up'}):
-    lines = textlines('up_down')
-    for line in lines:
+def multi(source, multis):
+    for line in textlines(source):
         filename, textbase = line.split(';')
         for mult in multis:
-            get_wav('%s %s' % (textbase, multis[mult]), '%s%s' % (filename, mult))
+            get_wav('%s %s' % (textbase, multis[mult]), '1%s%s' % (filename, mult), directory='audio')
+    return ii_API
+
+
+multi('up_down', {'dn': 'down', 'up': 'up'})
+multi('up_down', {'rt': 'retracted', 'ex': 'extracted'})
+multi('on_off', {'on': 'on', 'off': 'off', 'idl': 'idle'})
+# multi('high_low', {'hi': 'high', 'lo': 'low'})
+
+for line in textlines('Hi_Lo_Warning.txt'):
+    filename, textbase = line.split(';')
+    for hilo in ('high', 'low'):
+        get_wav('Warning!%s %s' % (hilo, textbase), '0W%s_%s' % (hilo[:2], filename,), directory='audio')
+for line in textlines('Warning'):
+    get_wav('Warning!%s' % line, '0W_%s' % line, directory='audio')
+for line in textlines('DR'):
+    for dr in ('full', 'reduced'):
+        get_wav('%s: %s travel' % (line, dr), '1DR%s_%s' % (dr[:3], line[:3]), directory='audio')
+
+for ii in range(0, 11):
+    if ii == 1:
+        m = ''
+    else:
+        m = 's'
+    get_wav('%i Minute%s' % (ii, m), '%imin' % ii, 'audio')
+    get_wav('%i' % ii, '%i' % ii, 'audio')
+for ii in range(1, 6):
+    get_wav('%i Seconds' % (ii*10), '%isec' % (ii*10), 'audio')
 
 specials = {
     'de': (
         'de-de', 'Lina',
         (
-            'Trottel Warnung',
+            'Trottell Warnung',
             'Aufwachen!',
             'Mann Mann Mann Mann Mann!'
         )
@@ -123,15 +181,12 @@ specials = {
         )
     )
 }
+ii = 0
 for lang in specials:
-
-    for ii, special in enumerate(specials):
-        filename = 'SP_%i' % ii
-        get_wav(special, filename, directory='specials', country='de-de', voice='Lina')
-
-
-
-
+    for special in specials[lang][2]:
+        filename = 'xSP_%i' % ii
+        get_wav(special, filename, directory='audio', country=specials[lang][0], voice=specials[lang][0])
+        ii += 1
 
 for country in voices:
     lang = country[:2]
@@ -149,5 +204,3 @@ for country in voices:
         filename = '%s_%s' % (country, voice)
         Text = '%s %s!' % (Text0, voice)
         get_wav(Text, filename, directory='voice_tests', country=country, voice=voice)
-
-

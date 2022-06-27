@@ -1,6 +1,6 @@
 Distance
-High_Battery_Current
 Capacity
 Altitude
+Variometer
 Vario
-Weak_Signal
+Weak Signal
