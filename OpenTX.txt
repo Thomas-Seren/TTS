@@ -194,7 +194,7 @@ inactiv;Use me!Hey!Don't ignore me!Use me!I'm a transmitter, I need to be used!
 thralert;throttle warning
 swalert;switch warning
 eebad;bad eeprom
-hello;Welcome to open tea ex!
+hello;Welcome Thomas, have a good flight!
 rssi_org;RF signal, low
 rssi_red;RF signal, critical
 swr_red;radio antenna defective

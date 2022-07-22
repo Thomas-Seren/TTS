@@ -4,6 +4,7 @@ from misc import mkdir
 import pandas
 import librosa
 import soundfile as sf
+import shutil
 
 API_keys = (
     '7a9a8f7272ad48f6ae866fd39dc826d0',
@@ -41,7 +42,7 @@ if redo_all:
         fid.write(new_config)
 
 
-def get_wav(Text, filename=None, directory='.', country=voice_setup[0], voice=voice_setup[1], replace=True, voice_format='44khz_16bit_mono'):
+def get_wav(Text, filename=None, directory='.', country=voice_setup[0], voice=voice_setup[1], replace=True, voice_format='32khz_16bit_mono'):
     global ii_API
     mkdir(directory)
     Text = Text.replace('\n', '')
@@ -79,13 +80,18 @@ def get_wav(Text, filename=None, directory='.', country=voice_setup[0], voice=vo
         if success:
             with open(filename, 'wb') as f:
                 f.write(sound.content)
-            # audio, sr = librosa.load(filename, sr=44000)
-            # clip = librosa.effects.trim(audio)
-            # sf.write(filename, clip[0], sr)
+                sr = int(voice_format.split('khz')[0])*1000
+                remove_empty_bits(filename, sr)
             pass
         else:
             raise Exception('\tRequests above limit!\nSolution:\tContinue Tomorrow!')
+    return filename
 
+
+def remove_empty_bits(filename, sr):
+    audio, sr = librosa.load(filename, sr=sr)
+    clip = librosa.effects.trim(audio)
+    sf.write(filename, clip[0], sr)
 
 def textlines(filename):
     if '.txt' not in filename:
@@ -107,7 +113,11 @@ for FM in flight_modes:
     if 'fly by wire' in filename:
         filename = '0FM_FBW%s' % filename[-1].capitalize()
     filename = filename.replace('return to home', 'RTH')
-    get_wav(Text, filename, directory='audio')
+
+    filename_JETI = get_wav(Text, filename, directory='audio_JETI')
+    filename_OpenTX = os.path.join('audio_OpenTX', 'fm' + filename_JETI.split(os.sep)[1][4:8]+'.wav')
+    shutil.copyfile(filename_JETI, filename_OpenTX)
+
 
 
 def voice_commands(TX, voices=True):
@@ -120,22 +130,23 @@ def voice_commands(TX, voices=True):
             directory = 'voices_%s' % TX
             replace = False
         else:
-            directory = 'audio'
+            directory = 'audio_JETI'
             replace = True
             filename = '2%s' % filename
         get_wav(Text, filename, directory=directory, replace=replace)
     return ii_API
 
 
-voice_commands('JETI')
 voice_commands('command_list', voices=False)
-
+voice_commands('JETI')
 
 def multi(source, multis):
     for line in textlines(source):
         filename, textbase = line.split(';')
         for mult in multis:
-            get_wav('%s %s' % (textbase, multis[mult]), '1%s%s' % (filename, mult), directory='audio')
+            fn = '1%s%s' % (filename, mult)
+            get_wav('%s %s' % (textbase, multis[mult]), fn, directory='audio_JETI')
+            shutil.copyfile(os.path.join('audio_JETI', fn + '.wav'), os.path.join('audio_OpenTX', fn[1:7] + '.wav'))
     return ii_API
 
 
@@ -147,30 +158,41 @@ multi('on_off', {'on': 'on', 'off': 'off', 'idl': 'idle'})
 for line in textlines('Hi_Lo_Warning.txt'):
     filename, textbase = line.split(';')
     for hilo in ('high', 'low'):
-        get_wav('Warning!%s %s' % (hilo, textbase), '0W%s_%s' % (hilo[:2], filename,), directory='audio')
+        filename_JETI = get_wav('Warning!%s %s' % (hilo, textbase), '0W%s_%s' % (hilo[:2], filename,), directory='audio_JETI')
+        filename_OpenTX = os.path.join('audio_OpenTX', filename_JETI.split(os.sep)[1].split('.wa')[0].replace('_','')[1:7]+'.wav')
+        shutil.copyfile(filename_JETI, filename_OpenTX)
 for line in textlines('Warning'):
-    get_wav('Warning!%s' % line, '0W_%s' % line, directory='audio')
+    filename_JETI = get_wav('Warning!%s' % line, '0W_%s' % line, directory='audio_JETI')
+    filename_OpenTX = os.path.join('audio_OpenTX', filename_JETI.split(os.sep)[1].split('.wa')[0].replace('_', '')[1:7] + '.wav')
+    shutil.copyfile(filename_JETI, filename_OpenTX)
 for line in textlines('DR'):
     for dr in ('full', 'reduced'):
-        get_wav('%s: %s travel' % (line, dr), '1DR%s_%s' % (dr[:3], line[:3]), directory='audio')
+        filename_JETI = get_wav('%s: %s travel' % (line, dr), '1DR%s_%s' % (dr[:3], line[:3]), directory='audio_JETI')
+        filename_OpenTX = os.path.join('audio_OpenTX', 'R' + filename_JETI.split(os.sep)[1].split('.wa')[0].replace('_','')[3:8]+'.wav')
+        shutil.copyfile(filename_JETI, filename_OpenTX)
+for arm in ('armed', 'disarmed', 'prearmed'):
+    filename = 'arm_' + arm
+    filename_JETI = get_wav(arm, filename=filename, directory='audio_JETI')
+    filename_OpenTX = os.path.join('audio_OpenTX', filename.replace('_','')[:6] + '.wav')
+    shutil.copyfile(filename_JETI, filename_OpenTX)
 
 for ii in range(0, 11):
     if ii == 1:
         m = ''
     else:
         m = 's'
-    get_wav('%i Minute%s' % (ii, m), '%imin' % ii, 'audio')
-    get_wav('%i' % ii, '%i' % ii, 'audio')
+    get_wav('%i Minute%s' % (ii, m), '%imin' % ii, 'audio_JETI')
+    get_wav('%i' % ii, '%i' % ii, 'audio_JETI')
 for ii in range(1, 6):
-    get_wav('%i Seconds' % (ii*10), '%isec' % (ii*10), 'audio')
+    get_wav('%i Seconds' % (ii*10), '%isec' % (ii*10), 'audio_JETI')
 
 specials = {
     'de': (
         'de-de', 'Lina',
         (
-            'Trottell Warnung',
+            'Throttel Warnung!',
             'Aufwachen!',
-            'Mann Mann Mann Mann Mann!'
+            'Mann Mann Mann Mann Mann!',
         )
     ),
     'en': (
@@ -178,14 +200,15 @@ specials = {
         (
             'Pull UP',
             'Terrain',
+            'Welcome Thomas, have a good flight!',
         )
     )
 }
-ii = 0
+ii = 1
 for lang in specials:
     for special in specials[lang][2]:
-        filename = 'xSP_%i' % ii
-        get_wav(special, filename, directory='audio', country=specials[lang][0], voice=specials[lang][0])
+        filename = 'xSP_%02i' % ii
+        get_wav(special, filename, directory='audio_JETI', country=specials[lang][0], voice=specials[lang][0])
         ii += 1
 voice_commands('OpenTX')
 
