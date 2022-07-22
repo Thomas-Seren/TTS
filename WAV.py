@@ -9,7 +9,7 @@ API_keys = (
     '7a9a8f7272ad48f6ae866fd39dc826d0',
     'a6da649ac4c04fcdb36187f91395103a',
 )
-ii_API = 1
+ii_API = 0
 
 redo_all = False
 
@@ -41,7 +41,7 @@ if redo_all:
         fid.write(new_config)
 
 
-def get_wav(Text, filename=None, directory='.', country=voice_setup[0], voice=voice_setup[1], replace=True):
+def get_wav(Text, filename=None, directory='.', country=voice_setup[0], voice=voice_setup[1], replace=True, voice_format='44khz_16bit_mono'):
     global ii_API
     mkdir(directory)
     Text = Text.replace('\n', '')
@@ -66,8 +66,8 @@ def get_wav(Text, filename=None, directory='.', country=voice_setup[0], voice=vo
         call_API = True
         success = False
         while call_API:
-            sound = requests.get('http://api.voicerss.org/?key=%s&hl=%s&c=WAV&v=%s&f=44khz_16bit_mono&src=%s' % (
-            API_keys[ii_API], country, voice, Text))
+            sound = requests.get('http://api.voicerss.org/?key=%s&hl=%s&c=WAV&v=%s&f=%s&src=%s' % (
+            API_keys[ii_API], country, voice, voice_format, Text))
             if 'The subscription is expired or requests count limitation is exceeded!' not in sound.text:
                 success = True
                 call_API = False
@@ -79,9 +79,10 @@ def get_wav(Text, filename=None, directory='.', country=voice_setup[0], voice=vo
         if success:
             with open(filename, 'wb') as f:
                 f.write(sound.content)
-            audio, sr = librosa.load(filename, sr=44000)
-            clip = librosa.effects.trim(audio)
-            sf.write(filename, clip[0], sr)
+            # audio, sr = librosa.load(filename, sr=44000)
+            # clip = librosa.effects.trim(audio)
+            # sf.write(filename, clip[0], sr)
+            pass
         else:
             raise Exception('\tRequests above limit!\nSolution:\tContinue Tomorrow!')
 
@@ -127,7 +128,6 @@ def voice_commands(TX, voices=True):
 
 
 voice_commands('JETI')
-voice_commands('OpenTX')
 voice_commands('command_list', voices=False)
 
 
@@ -187,6 +187,7 @@ for lang in specials:
         filename = 'xSP_%i' % ii
         get_wav(special, filename, directory='audio', country=specials[lang][0], voice=specials[lang][0])
         ii += 1
+voice_commands('OpenTX')
 
 for country in voices:
     lang = country[:2]
@@ -204,3 +205,8 @@ for country in voices:
         filename = '%s_%s' % (country, voice)
         Text = '%s %s!' % (Text0, voice)
         get_wav(Text, filename, directory='voice_tests', country=country, voice=voice)
+
+# for audio_freq in (22,24,32,44,48):
+#     for rate in (8, 16):
+#         for duo in ('mono', 'stereo'):
+#             get_wav('Test', '0000_%i_%02i_%s' % (audio_freq, rate, duo), directory='Format_Tests', voice_format='%ikHz_%ibit_%s' % (audio_freq, rate, duo))
