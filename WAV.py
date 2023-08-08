@@ -109,11 +109,12 @@ for FM in flight_modes:
     Text = FM
     FM = FM.replace('Fly by Wire ', '')
     FM = FM.replace('Fly by Wire ', '')
-    filename = '0FM_%s' % FM.lower()
-    if 'fly by wire' in filename:
-        filename = '0FM_FBW%s' % filename[-1].capitalize()
+    filename = FM.lower()
+    if 'fly by wire ' in filename:
+        filename = 'FBW%s' % filename.replace('fly by wire ', '').capitalize()
     if 'return to ' in filename:
         filename = 'RT%s' % filename.replace('return to ', '')[0].capitalize()
+    filename = '0FM_%s' % filename
 
     filename_JETI = get_wav(Text, filename, directory='audio_JETI')
     filename_OpenTX = os.path.join('audio_OpenTX', 'fm' + filename_JETI.split(os.sep)[1][4:8]+'.wav')

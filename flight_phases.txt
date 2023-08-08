@@ -19,5 +19,5 @@ horizon mode
 turtle mode
 manual mode
 Auto Tune
-Return to Home
-Return to Launch
+return to Home
+return to Launch
