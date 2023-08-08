@@ -21,3 +21,5 @@ manual mode
 Auto Tune
 return to Home
 return to Launch
+loiter
+slow
