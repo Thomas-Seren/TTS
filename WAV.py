@@ -138,6 +138,30 @@ def voice_commands(TX, voices=True):
     return ii_API
 
 
+get_wav('Terminate Terminate Terminate', 'terminate', 'FLEXOP')
+get_wav('Autopilot One', 'AP1', 'FLEXOP')
+get_wav('Autopilot Two', 'AP2', 'FLEXOP')
+
+for num, numi in zip(('One', 'Two', 'Three', 'Four'), range(1, 5)):
+    get_wav('Flaps %s' % num, 'Flap%i' % numi, 'FLEXOP')
+for Text in (
+        'Warning', 'too', 'low', 'high', 'Altitude', 'AirSpeed', 'Distance', 'Alarm', 'bad', 'Elevation', 'Receiver',
+        'Reception', 'critical', 'RX1', 'RX2', 'RXNG', 'Fuel', 'Battery1', 'Battery2', "O",
+):
+    get_wav(Text, Text, 'FLEXOP')
+for hilo in ('high', 'low'):
+    for Attr in ('Altitude', 'AirSpeed', 'Distance', 'Fuel', 'Battery1', 'Battery2', 'Elevation',):
+        get_wav("%s %s" % (hilo, Attr), "%s%s" % (hilo, Attr), "FLEXOP")
+for crit in ('bad', 'critical'):
+    for num in ('1', '2', '3', 'all'):
+        if num == '1':
+            rxn = ''
+        else:
+            rxn = 's'
+        get_wav('%s Reception %s Receiver%s' % (crit, num, rxn), "RX%s%s" % (crit[:4], num[0]), "FLEXOP")
+        get_wav('%s Reception' % crit, "RX%s" % crit[:4], "FLEXOP")
+
+
 voice_commands('command_list', voices=False)
 voice_commands('JETI')
 
