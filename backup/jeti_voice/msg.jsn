@@ -1,0 +1,23 @@
+[
+  {"Type":1,"Class":0,"ID":0,"Freq":5000,"Cnt":1,"Length":200,"Vib":0},
+  {"Type":1,"Class":1,"ID":0,"Freq":5000,"Cnt":2,"Length":200,"Vib":0},
+  {"Type":2,"Class":2,"ID":0,"File":"Warning.wav"},
+  {"Type":2,"Class":3,"ID":0,"File":"AlarmD.wav"},
+  {"Type":2,"Class":4,"ID":0,"File":"AlarmD.wav"},
+  
+  
+  {"Type":2,"Class":1,"ID":1,"File":"Inited.wav"},
+  {"Type":2,"Class":1,"ID":2,"File":"Calibrat.wav"},
+  {"Type":2,"Class":1,"ID":3,"File":"Armed.wav"},
+  {"Type":2,"Class":1,"ID":4,"File":"Disarmed.wav"},
+  {"Type":2,"Class":1,"ID":5,"File":"Check.wav"},
+  {"Type":2,"Class":1,"ID":6,"File":"GPSWait.wav"},
+  {"Type":2,"Class":1,"ID":7,"File":"CfgCheck.wav"},
+  {"Type":2,"Class":1,"ID":8,"File":"HoldStil.wav"},
+  {"Type":2,"Class":1,"ID":9,"File":"Cleared.wav"},
+  {"Type":2,"Class":1,"ID":10,"File":"MotorOff.wav"},
+  {"Type":2,"Class":1,"ID":11,"File":"AltiMeas.wav"},
+  {"Type":2,"Class":1,"ID":12,"File":"CritT.wav"},
+  {"Type":2,"Class":1,"ID":13,"File":"CritI.wav"},
+  {"Type":2,"Class":1,"ID":16,"File":"SensErr.wav"},
+]
