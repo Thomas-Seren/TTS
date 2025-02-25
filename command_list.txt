@@ -13,3 +13,6 @@ Signal Lost
 Signal Recovered
 Tx_Inac;Use me!Hey!Don't ignore me!Use me!I'm a transmitter, I need to be used!
 Warning
+QT_off;quick tune off
+QT_active;quick tune active
+QT_save;quick tune saved

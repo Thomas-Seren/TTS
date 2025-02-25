@@ -24,3 +24,9 @@ return to Launch
 loiter
 slow
 auto
+Q Loiter
+Q Hover
+Q Stabilize
+Q Land
+Q Acro
+Q return to Launch

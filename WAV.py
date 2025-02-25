@@ -1,7 +1,5 @@
 import requests
 import os
-from misc import mkdir
-import pandas
 import librosa
 import soundfile as sf
 import shutil
@@ -44,7 +42,7 @@ if redo_all:
 
 def get_wav(Text, filename=None, directory='.', country=voice_setup[0], voice=voice_setup[1], replace=True, voice_format='32khz_16bit_mono'):
     global ii_API
-    mkdir(directory)
+    os.makedirs(directory, exist_ok=True)
     Text = Text.replace('\n', '')
     if filename is None:
         filename = Text
